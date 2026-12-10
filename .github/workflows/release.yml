@@ -92,7 +92,7 @@ jobs:
           import zipfile
 
           # 仓库自身的文件与输出目录不进入发布包
-          EXCLUDE = {'.git', '.github', '.gitignore', '.gitattributes', 'README.md', 'dist'}
+          EXCLUDE = {'.git', '.github', '.gitignore', '.gitattributes', 'README.md', 'doc', 'dist'}
 
           # 先取好文件清单再打包：否则打包过程中新增的 dist/*.zip 会被自己再次收进去
           root = pathlib.Path('.')
