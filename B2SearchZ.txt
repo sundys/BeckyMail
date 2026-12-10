@@ -37,8 +37,7 @@ of thousands of messages.
   3. Start Becky!. If you are asked whether to enable the plug-in,
      enable it.
 
-"Full-text Search..." and "Update Full-text Search Index" are added to the
-"Tools" menu.
+"Full-text Search..." is added to the "Tools" menu.
 
 
 * How to use
@@ -79,6 +78,11 @@ of thousands of messages.
   The subject, sender, To, Cc and body are searched. For HTML messages,
   the text without the tags is searched.
 
+  If you select text in the message body before choosing "Full-text
+  Search...", the selected text is put into "Find" (no search is run).
+  This needs Becky! 2.85.01 or later. Line breaks become spaces, and very
+  long text is not put in.
+
 3. Narrowing down the results
 
   - Fields
@@ -90,10 +94,21 @@ of thousands of messages.
           sender and "invoice" anywhere (in the "All words" mode).
       A space after the colon is fine ("subject: meeting").
       Click the "Field" button next to "Find" (Alt+E) and choose from the
-      menu to insert "subject:" etc. at the cursor. If a word is selected,
+      menu to insert "Subject:" etc. at the cursor. If a word is selected,
       the prefix is put before it.
       In the "Person's name" mode, the first prefix applies to the whole
       name (e.g. "from:john smith").
+  - Excluding words
+      Put "-" before a word to leave out the messages that contain it.
+      This works in every search mode.
+      Examples: "invoice -draft"  messages with "invoice" but not "draft"
+                "meeting -From:amazon"  leaves out messages from "amazon"
+      "-" works only at the start of a word ("-" in "e-mail" is a plain
+      character). You cannot search with words to exclude only; enter a
+      word to find as well.
+      Choose "Exclude" from the "Field" button's menu to insert "-" at the
+      cursor (or before the selected word). Then choose "From" to make it
+      "-From:".
   - Dates
       Choose "Today", "Past week", "Past month", "Past 3 months",
       "Past 6 months" or "Past year". "Custom range" shows two date
@@ -118,8 +133,9 @@ of thousands of messages.
   (Becky!'s own window does not change).
 
   Double-click a result, or press Enter, or click "View Message" to open
-  the message in Becky!. When the message is shown as text, the first
-  matched word is selected.
+  the message in Becky!, and the first matched word is selected (in
+  versions of Becky! earlier than 2.85.01, only when the message is shown
+  as text).
 
   The column widths (as proportions of the list width), and the position
   and size of the window are remembered.
@@ -139,9 +155,11 @@ index.
 
   - At the interval you set (60 minutes by default)
   - When mail is received
+  - When folders change, e.g. by filtering, moving or deleting messages
+    (one minute after the changes stop; Becky! 2.85.01 or later, when
+    "Update when mail is received" is checked)
   - When Becky! starts (30 seconds after starting)
-  - When you choose "Tools" > "Update Full-text Search Index", or click
-    "Update Index" in the search window
+  - When you click "Update Index" in the search window
 
 Messages that arrived or were moved since the last update may not appear
 in the results until the index is updated. If "The message was not found"
@@ -160,8 +178,17 @@ plug-in settings of Becky!.
       it.
   - Update every ... minutes (0: never)
   - Update when mail is received
+      In Becky! 2.85.01 or later, this also turns on the updates when
+      folders change.
   - Update when Becky! starts
   - Maximum results (5000 by default)
+  - Index location
+      The folder of the index file (index.db). By default it is the
+      "PlugIns\B2SearchZ" folder in the data folder. Choose another folder
+      (on another drive, for example) with "Browse" and click "OK" to move
+      the current index files there. "Default" returns to the default
+      folder. It cannot be changed while the index is being updated, or
+      if the chosen folder already contains index.db.
   - Rebuild Index
       Deletes the whole index and builds it again. Use it when the
       results look wrong.
@@ -185,13 +212,18 @@ in folders that are no longer targets are removed from the index.
 
 * Notes and limitations
 
-  - The matched word is selected with Becky!'s "Find in text" feature.
-    This changes the last search text and options of that feature in
-    Becky!.
-  - The matched word cannot be selected while an HTML message is shown
-    as HTML.
-  - Depending on the character set of the message, the matched word may
-    not be selected.
+  - In versions of Becky! earlier than 2.85.01, the matched word is
+    selected with Becky!'s "Find in text" feature. This changes the last
+    search text and options of that feature in Becky!. The matched word
+    cannot be selected while an HTML message is shown as HTML, and
+    depending on the character set of the message, it may not be
+    selected.
+  - The language of the plug-in (Japanese or English) follows the display
+    language of Becky! in Becky! 2.85.01 or later, and the display
+    language of Windows in earlier versions.
+  - In HTML messages, the matched word may not be selected because of
+    the way the message is displayed (e.g. different spaces or line
+    breaks).
   - This plug-in reads Becky!'s message files directly. If a future
     version of Becky! changes the file format, it may stop working
     correctly.
@@ -202,7 +234,8 @@ in folders that are no longer targets are removed from the index.
 * Files
 
 The index and settings are stored in the "PlugIns\B2SearchZ" folder in the
-Becky! data folder.
+Becky! data folder. The index (index.db, etc.) can be placed in another
+folder with "Index location" in the settings.
 
   B2SearchZ.ini    Settings, window position and column widths
   History.txt      Search history
@@ -218,7 +251,8 @@ Make sure there is enough free disk space.
   1. Exit Becky!.
   2. Delete B2SearchZ.dll from the "PlugIns" folder of Becky!.
   3. If you don't need the index, delete the "PlugIns\B2SearchZ" folder
-     in the data folder.
+     in the data folder. If you changed "Index location", also delete
+     index.db (and index.db-wal and index.db-shm) in that folder.
 
 This plug-in does not use the registry.
 

@@ -9,6 +9,27 @@ If you need to use Becky! on older Windows, use ver.2.75.04.
 *****************************************************************************
 Update History (date format: YYYY/MM/DD)
 
+Ver.2.85.02 (2026/12/07)
+- Fixed a bug that an address group in the recipients may not be expanded and sending fails (introduced in ver.2.85.01).
+- Fixed a bug that the protocol log may stop scrolling automatically.
+- The default data folder for new installations is now "Becky" in your user folder.
+- Becky! now asks for confirmation when you create new data in a folder that already contains other files.
+- SmartScreen checking is no longer used when displaying HTML messages.
+- A few bug fixes.
+
+Ver.2.85.01 (2026/12/02)
+- Updated the full-text search plug-in "B2SearchZ" to 1.0.0.1. You can now search with the text selected in the message body, exclude messages that contain a word by putting "-" before it, place the index outside the data folder (e.g. on another drive), and more. See B2SearchZ.txt in the "PlugIns" folder for details.
+- Emoji and other 4-byte characters in UTF-8 text messages are now treated as one character (the cursor no longer stops in the middle of them).
+- Fixed a bug that the text selected in a UTF-8 message is entered in the Find dialog in a form such as "\xe3\x81...".
+- Rewrote the regular expression search and added more syntax (\d \w \s, {n,m}, lazy quantifiers, (?:), \b, \x{HHHH}, etc.). See "Regular Expressions" in Help for details.
+- Fixed a bug that some patterns such as "ab|abcd" are not matched correctly. Patterns longer than 256 bytes can now be used.
+- ^ and $ in a regular expression now match the top and end of a line anywhere in the pattern (previously only at the beginning and end of the pattern).
+- Regular expressions with non-ASCII characters can now be used in the search in the body of UTF-8 messages.
+- "Find Next" with a regular expression no longer finds a match again in the middle of the previous match.
+- Added APIs for plug-ins (Unicode text, lists of folders and messages, notification of folder changes, etc.). See ReleaseNotes.txt in the Plug-in SDK for details.
+- Fixed a bug that the sender name of a sent message is shown with quotation marks (") when the name in the mailbox setup contains both non-ASCII characters and symbols such as ".".
+- Fixed a bug that messages could not be sent since ver.2.83.07 when SMTP authentication is not used.
+
 Ver.2.85.00 (2026/11/25)
 - Bundled the full-text search plug-in "B2SearchZ" ("Tools" > "Full-text Search..."). See B2SearchZ.txt in the "PlugIns" folder for details.
 - The spell checker now uses the spell checking feature of Windows.
